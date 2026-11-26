@@ -11,9 +11,10 @@
 
 Missile::Missile() {
     damage = 0.0f;
-    time_to_target = 0.0f;
+    time_to_target = 10.0f;
     mass = 0.0f;
-    collision_radius = 0.25f;
+    missile_radius = 0.25f;
+    target_radius = 0.0f;
     status = FLYING;
     collision_type = NONE;
     target_location = {};
@@ -71,6 +72,11 @@ void Missile::update_projectile(float duration) {
 
     follow_target();
     integrate(duration);
+    time_to_target -= duration;
+    if (time_to_target <= 0.0f) {
+        status = EXPIRED;
+        collision_type = NONE;
+    }
 
     check_collision();
 }
@@ -104,8 +110,9 @@ void Missile::check_collision() {
         return;
     }
 
-    float target_radius = 0.5f;
-    auto combined_radius_sum = target_radius + collision_radius;
+    assert(target_radius != 0.0f);
+    // get radius squared to avoid sqrtf math
+    auto combined_radius_sum = target_radius + missile_radius;
     auto combined_radius_squared = combined_radius_sum * combined_radius_sum;
 
     auto distance_squared = get_distance_squared(target_location, position);

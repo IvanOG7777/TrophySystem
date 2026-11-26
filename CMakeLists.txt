@@ -15,7 +15,15 @@ add_executable(main
         Source/missile.cpp
         Source/tank.cpp
         Source/trophy_system.cpp
-
         Source/main.cpp
+        Source/glad.c
+)
 
+target_include_directories(main PRIVATE
+        ${CMAKE_SOURCE_DIR}/Libraries/include
+)
+
+target_link_libraries(main PRIVATE
+        ${CMAKE_SOURCE_DIR}/Libraries/lib/glfw3.lib
+        opengl32
 )

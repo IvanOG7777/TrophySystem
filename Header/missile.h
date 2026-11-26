@@ -25,7 +25,8 @@ public:
     float damage;
     float time_to_target;
     float mass;
-    float collision_radius;
+    float missile_radius;
+    float target_radius;
     Status status;
     Collision_Type collision_type;
     vec2 target_location;
@@ -35,7 +36,6 @@ public:
 
 public:
     Missile();
-    // ~Projectile();
 
     void integrate(float duration);
     void follow_target();
