@@ -57,17 +57,21 @@ int main() {
         return -1;
     }
 
+    // gen VAO and VBO
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
 
+    // Bind them
     glBindVertexArray(VAO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
+    // allocate enough space for gpu
     glBufferData(GL_ARRAY_BUFFER, unit_circle.size() * sizeof(float), unit_circle.data(), GL_STATIC_DRAW);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (void*)0);
 
     glEnableVertexAttribArray(0);
 
+    // create and load shaders
     const char *vs = make_vertex_shader();
     const char *fs = make_fragment_shader();
 
@@ -79,6 +83,7 @@ int main() {
     glShaderSource(fragment_shader, 1, &fs, nullptr);
     glCompileShader(fragment_shader);
 
+    // create program and load shaders to program
     program = glCreateProgram();
     glAttachShader(program, vertex_shader);
     glAttachShader(program, fragment_shader);
@@ -87,6 +92,7 @@ int main() {
     glDeleteShader(vertex_shader);
     glDeleteShader(fragment_shader);
 
+    // get location from shader, we pass variables from the main game loop
     uPos_location = glGetUniformLocation(program, "uPosition");
     uRadius_location = glGetUniformLocation(program, "uRadius");
     uWorldSize_location = glGetUniformLocation(program, "uWorldSize");
@@ -94,31 +100,40 @@ int main() {
 
     glUseProgram(program);
 
+    // give shader real world sizes to turn to NDC
     glUniform2f(uWorldSize_location, 800.0f, 800.0f);
 
+    // clear to black
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+
     GLsizei vertex_count = static_cast<GLsizei>(unit_circle.size() / 2);
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
         glClear(GL_COLOR_BUFFER_BIT);
         glUseProgram(program);
+
         glBindVertexArray(VAO);
+
         auto tank_position = tank.get_position();
         auto missile_position = missile.get_position();
         missile.set_target(tank_position);
         missile.update_projectile(duration);
 
+        // set positions for tank dot
         glUniform2f(uPos_location, tank_position.x, tank_position.y);
         glUniform1f(uRadius_location, tank.get_tank_radius());
         glUniform3f(uColor_location, 0.0f, 1.0f, 0.0f);
 
+        // draw tank dot
         glDrawArrays(GL_TRIANGLE_FAN, 0, vertex_count);
 
+        //draw positions for missile got
         glUniform2f(uPos_location, missile_position.x, missile_position.y);
         glUniform1f(uRadius_location, missile.missile_radius);
         glUniform3f(uColor_location, 1.0f, 0.0f, 0.0f);
 
+        // draw missile dot
         glDrawArrays(GL_TRIANGLE_FAN, 0, vertex_count);
 
 

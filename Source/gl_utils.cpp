@@ -91,8 +91,7 @@ const char *make_fragment_shader() {
 std:: vector<float> make_unit_circle(int segments) {
     std:: vector<float> unit_circle;
 
-
-    unit_circle.reserve(((segments + 2) * 2));
+    unit_circle.reserve((segments + 2) * 2);
 
     // center of circle
     unit_circle.push_back(0.0f);
