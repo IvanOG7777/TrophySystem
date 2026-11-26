@@ -56,3 +56,33 @@ void key_callback(GLFWwindow *window, int key, int scancode, int action, int mod
         state_pointer->tank->set_position(position);
     }
 }
+
+const char *vertex_shader() {
+    return R"GLSL(
+        #version 330 core;
+        layout(location 0) in vec2 aPos;
+        layout(location 1) in vec3 aColor;
+
+        out vec4 vertex_color;
+
+        void main() {
+            gl_Position = vec4(aPos, 1.0, 1.0);
+            vertex_color = vec4(aColor, 1.0);
+        }
+    )GLSL";
+
+    return "";
+}
+
+const char *fragment_shader() {
+    return R"GLSL(
+        out vec4 frag_color;
+        in vec4 vertex_color;
+
+        void main() {
+            frag_color = vertex_color;
+        }
+    )GLSL";
+
+    return "";
+}

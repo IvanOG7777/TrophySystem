@@ -19,4 +19,7 @@ GLFWwindow *create_window (int w, int h, const char *title);
 
 void key_callback(GLFWwindow *window, int key, int scancode, int action, int mods);
 
+const char *vertex_shader();
+const char *fragment_shader();
+
 #endif //TROPHYSYSTEM_GL_UTILS_H

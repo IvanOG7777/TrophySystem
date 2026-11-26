@@ -24,7 +24,7 @@ int main() {
     Missile missile;
     float duration = 0.016f;
 
-    tank.set_position(800,400);
+    tank.set_position(800, 400);
 
     missile.set_position(200, 200);
     auto target_position = tank.get_position();
@@ -37,15 +37,21 @@ int main() {
     missile.set_mass(2.0f);
     missile.set_velocity(8.0f, 4.0f);
 
-    std::cout << "Before Integration" << std::endl;
-    std::cout << "Mass: " << missile.mass << std::endl;
-    std::cout << "Position: " << missile.position.x << ", " << missile.position.y << std::endl;
-    std::cout << "Velocity: " << missile.velocity.x << ", " << missile.velocity.y << std::endl;
-    std::cout << "Acceleration: " << missile.acceleration.x << ", " << missile.acceleration.y << std::endl;
-    std::cout << "Time to target: " << missile.time_to_target << std::endl;
-    std::cout << "Status: " << missile.status << std::endl;
-    std::cout << "Collision type: " << missile.collision_type << std::endl;
-    std:: cout << std:: endl;
+    GLuint VBO, VAO;
+
+    glGenBuffers(1, &VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+
+    float vertices[] = {
+        0.5f, 0.5f, 0.0f, // top right
+        0.5f, -0.5f, 0.0f, // bottom right
+        -0.5f, -0.5f, 0.0f, // bottom left
+        -0.5f, 0.5f, 0.0f // top left
+    };
+
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+    gl
 
     GLFWwindow *window = create_window(800, 800, "Trophy System");
 
@@ -54,7 +60,7 @@ int main() {
     glfwMakeContextCurrent(window);
     glfwSetKeyCallback(window, key_callback);
 
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+    if (!gladLoadGLLoader((GLADloadproc) glfwGetProcAddress)) {
         std::cerr << "Failed to initialize GLAD" << std::endl;
         glfwDestroyWindow(window);
         glfwTerminate();
@@ -88,7 +94,7 @@ int main() {
         glfwSwapBuffers(window);
     }
 
-    std:: cout << "Tank position: " << tank.get_position().x << ", " << tank.get_position().y << std:: endl;
+    std::cout << "Tank position: " << tank.get_position().x << ", " << tank.get_position().y << std::endl;
 
     glfwTerminate();
     return 0;
