@@ -57,32 +57,56 @@ void key_callback(GLFWwindow *window, int key, int scancode, int action, int mod
     }
 }
 
-const char *vertex_shader() {
+const char *make_vertex_shader() {
     return R"GLSL(
-        #version 330 core;
-        layout(location 0) in vec2 aPos;
-        layout(location 1) in vec3 aColor;
+        #version 330 core
+        layout(location = 0) in vec2 aPos; // local vertex position
 
-        out vec4 vertex_color;
+        uniform vec2 uPosition; // center of circle missile/tank pos.x/pos.y
+        uniform float uRadius; // radius of object
+        uniform vec2 uWorldSize; // dimensions of your coordinate system
 
         void main() {
-            gl_Position = vec4(aPos, 1.0, 1.0);
-            vertex_color = vec4(aColor, 1.0);
+            vec2 world_pos = aPos * uRadius + uPosition;
+
+            vec2 NDC = (world_pos / uWorldSize) * 2.0 - 1.0;
+            gl_Position = vec4(NDC, 0.0, 1.0);
         }
     )GLSL";
-
-    return "";
 }
 
-const char *fragment_shader() {
+const char *make_fragment_shader() {
     return R"GLSL(
+        #version 330 core
+
+        uniform vec3 uColor; // passed color from main
         out vec4 frag_color;
-        in vec4 vertex_color;
 
         void main() {
-            frag_color = vertex_color;
+            frag_color = vec4(uColor, 1.0);
         }
     )GLSL";
+}
 
-    return "";
+std:: vector<float> make_unit_circle(int segments) {
+    std:: vector<float> unit_circle;
+
+
+    unit_circle.reserve(((segments + 2) * 2));
+
+    // center of circle
+    unit_circle.push_back(0.0f);
+    unit_circle.push_back(0.0f);
+
+    for (int i = 0; i <= segments; i++) {
+        float angle = static_cast<float>((2.0f * 3.14159 * static_cast<float>(i))) / static_cast<float>(segments);
+
+        float x = std::cosf(angle);
+        float y = std:: sin(angle);
+
+        unit_circle.push_back(x);
+        unit_circle.push_back(y);
+    }
+
+    return unit_circle;
 }
