@@ -37,22 +37,22 @@ void key_callback(GLFWwindow *window, int key, int scancode, int action, int mod
 
     auto position = state_pointer->tank->get_position();
     if (key == GLFW_KEY_W && (action == GLFW_REPEAT || action == GLFW_PRESS)) {
-        position.y++;
+        position.y += 1.5;
         state_pointer->tank->set_position(position);
     }
 
     if (key == GLFW_KEY_S && (action == GLFW_REPEAT || action == GLFW_PRESS)) {
-        position.y--;
+        position.y -= 1.5;
         state_pointer->tank->set_position(position);
     }
 
     if (key == GLFW_KEY_A && (action == GLFW_REPEAT || action == GLFW_PRESS)) {
-        position.x--;
+        position.x -= 1.5;
         state_pointer->tank->set_position(position);
     }
 
     if (key == GLFW_KEY_D && (action == GLFW_REPEAT || action == GLFW_PRESS)) {
-        position.x++;
+        position.x += 1.5;
         state_pointer->tank->set_position(position);
     }
 }
@@ -62,6 +62,7 @@ const char *make_vertex_shader() {
         #version 330 core
         layout(location = 0) in vec2 aPos; // local vertex position
 
+        // All uniform values are passed from main
         uniform vec2 uPosition; // center of circle missile/tank pos.x/pos.y
         uniform float uRadius; // radius of object
         uniform vec2 uWorldSize; // dimensions of your coordinate system
@@ -79,7 +80,7 @@ const char *make_fragment_shader() {
     return R"GLSL(
         #version 330 core
 
-        uniform vec3 uColor; // passed color from main
+        uniform vec3 uColor; // passed color from main color of object
         out vec4 frag_color;
 
         void main() {

@@ -48,7 +48,6 @@ int main() {
     glfwSetWindowUserPointer(window, &state);
 
     glfwMakeContextCurrent(window);
-    glfwSetKeyCallback(window, key_callback);
 
     if (!gladLoadGLLoader((GLADloadproc) glfwGetProcAddress)) {
         std::cerr << "Failed to initialize GLAD" << std::endl;
@@ -65,9 +64,9 @@ int main() {
     glBindVertexArray(VAO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
-    // allocate enough space for gpu
+    // allocate enough space for gpu                Vectors total size int bytes  Pointer to first element in vector
     glBufferData(GL_ARRAY_BUFFER, unit_circle.size() * sizeof(float), unit_circle.data(), GL_STATIC_DRAW);
-    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (void*)0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (void*)0); // no offset, stride of 2 floats
 
     glEnableVertexAttribArray(0);
 
@@ -119,6 +118,24 @@ int main() {
         auto missile_position = missile.get_position();
         missile.set_target(tank_position);
         missile.update_projectile(duration);
+
+        // Keyboard polling
+        if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
+            tank_position.y += 1.0f;
+            tank.set_position(tank_position);
+        }
+        if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) {
+            tank_position.x -= 1.0f;
+            tank.set_position(tank_position);
+        }
+        if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {
+            tank_position.y -= 1.0f;
+            tank.set_position(tank_position);
+        }
+        if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) {
+            tank_position.x += 1.0f;
+            tank.set_position(tank_position);
+        }
 
         // set positions for tank dot
         glUniform2f(uPos_location, tank_position.x, tank_position.y);
