@@ -11,7 +11,7 @@
 
 Missile::Missile() {
     damage = 0.0f;
-    time_to_target = 10.0f;
+    time_to_target = 20.0f;
     mass = 0.0f;
     missile_radius = 1.5f;
     target_radius = 0.0f;
@@ -76,6 +76,7 @@ void Missile::update_projectile(float duration) {
     if (time_to_target <= 0.0f) {
         status = EXPIRED;
         collision_type = NONE;
+        return;
     }
 
     check_collision();

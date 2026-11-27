@@ -3,7 +3,7 @@
 //
 
 #include <iostream>
-
+#include <chrono>
 #include "../Header/tank.h"
 #include "../Header/missile.h"
 #include "../Header/gl_utils.h"
@@ -23,7 +23,7 @@ int main() {
     Tank tank;
     Missile missile;
 
-    float duration = 0.0083f;
+    float duration = 1.0f / 60.0f;
     std:: vector<float> unit_circle = make_unit_circle(32);
 
     tank.set_position(400, 400);
@@ -107,35 +107,47 @@ int main() {
 
     GLsizei vertex_count = static_cast<GLsizei>(unit_circle.size() / 2);
 
+    auto start_time = std::chrono::steady_clock::now();
+    float accumulator = 0.0f;
     while (!glfwWindowShouldClose(window)) {
-        glfwPollEvents();
-        glClear(GL_COLOR_BUFFER_BIT);
-        glUseProgram(program);
 
-        glBindVertexArray(VAO);
+        auto current_time = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<float> frame_time = current_time - start_time;
+        start_time = current_time;
+
+        accumulator += frame_time.count();
+
+        glfwPollEvents();
 
         auto tank_position = tank.get_position();
         auto missile_position = missile.get_position();
         missile.set_target(tank_position);
-        missile.update_projectile(duration);
 
         // Keyboard polling
         if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
-            tank_position.y += 1.0f;
-            tank.set_position(tank_position);
+            tank_position.y += 1.0f * .25;
         }
         if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) {
-            tank_position.x -= 1.0f;
-            tank.set_position(tank_position);
+            tank_position.x -= 1.0f * .25;
         }
         if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {
-            tank_position.y -= 1.0f;
-            tank.set_position(tank_position);
+            tank_position.y -= 1.0f * .25;
         }
         if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) {
-            tank_position.x += 1.0f;
-            tank.set_position(tank_position);
+            tank_position.x += 1.0f * .25;
         }
+        tank.set_position(tank_position);
+
+        // fixed time step
+        while (accumulator >= duration) {
+            missile.update_projectile(duration);
+            accumulator -= duration;
+        }
+
+        glClear(GL_COLOR_BUFFER_BIT);
+        glUseProgram(program);
+
+        glBindVertexArray(VAO);
 
         // set positions for tank dot
         glUniform2f(uPos_location, tank_position.x, tank_position.y);

@@ -7,7 +7,7 @@
 
 Tank::Tank() {
     is_hit = false;
-    float health = 100;
+    health = 100.0f;
     position = {0,0};
     tank_radius = 5.0f;
 }
