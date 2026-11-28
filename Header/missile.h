@@ -6,6 +6,7 @@
 #define TROPHYSYSTEM_PROJECTILE_H
 
 #include  "../Header/vec2.h"
+#include "../Header/tank.h"
 
 enum Status {
     IDLE,
@@ -21,7 +22,7 @@ enum Collision_Type {
 };
 
 class Missile {
-public:
+private:
     float damage;
     float time_to_target;
     float mass;
@@ -39,8 +40,8 @@ public:
 
     void integrate(float duration);
     void follow_target();
-    void check_collision();
-    void update_projectile(float duration);
+    void check_collision(Tank &targeted_tank);
+    void update_projectile(float duration, Tank &targeted_tank);
     vec2 quadratic_drag_force(vec2 &relative_force);
 
     vec2 get_directional_vector(const vec2 &target, const vec2 &current_pos);
@@ -61,7 +62,10 @@ public:
     vec2 get_acceleration();
 
     void set_target(vec2 &passed_target);
+    void set_target_radius(float radius);
     vec2 get_target();
+
+    float get_missile_radius();
 
     float get_time_to_target();
 

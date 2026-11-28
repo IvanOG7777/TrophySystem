@@ -6,7 +6,6 @@
 #include "../Header/tank.h"
 
 Tank::Tank() {
-    is_hit = false;
     health = 100.0f;
     position = {0,0};
     tank_radius = 5.0f;
@@ -23,10 +22,19 @@ vec2 Tank::get_position() {
     return position;
 }
 
+
+void Tank::set_health(float health_value) {
+    health = health_value;
+}
+
+float Tank::get_health() {
+    return health;
+}
+
+
 void Tank::set_tank_radius(float radius) {
     tank_radius = radius;
 }
-
 float Tank::get_tank_radius() {
     return tank_radius;
 }

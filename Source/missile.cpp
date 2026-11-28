@@ -10,7 +10,7 @@
 #include "../Header/vec2.h"
 
 Missile::Missile() {
-    damage = 0.0f;
+    damage = 15.0f;
     time_to_target = 20.0f;
     mass = 0.0f;
     missile_radius = 1.5f;
@@ -65,9 +65,9 @@ void Missile::follow_target() {
     acceleration = total_acceleration;
 }
 
-void Missile::update_projectile(float duration) {
+void Missile::update_projectile(float duration, Tank &targeted_tank) {
     if (status != FLYING) return;
-    check_collision();
+    check_collision(targeted_tank);
     if (status != FLYING) return;
 
     follow_target();
@@ -79,7 +79,7 @@ void Missile::update_projectile(float duration) {
         return;
     }
 
-    check_collision();
+    check_collision(targeted_tank);
 }
 
 vec2 Missile::get_directional_vector(const vec2 &target, const vec2 &current_pos) {
@@ -102,14 +102,15 @@ vec2 Missile::get_normal(const vec2 &target, const vec2 &current_pos) {
     return directional_vector / mag;
 }
 
-void Missile::check_collision() {
-    // for now check for ground, then check on tanks position
-    if (position.y <= 0.001) {
-        status = IMPACTED;
-        collision_type = GROUND;
-        position.y = 0.0f;
-        return;
-    }
+void Missile::check_collision(Tank &targeted_tank) {
+    // // for now check for ground, then check on tanks position
+    // for 2d top down, don't really need this floor collision check
+    // if (position.y <= 0.001) {
+    //     status = IMPACTED;
+    //     collision_type = GROUND;
+    //     position.y = 0.0f;
+    //     return;
+    // }
 
     assert(target_radius != 0.0f);
     // get radius squared to avoid sqrtf math
@@ -119,6 +120,10 @@ void Missile::check_collision() {
     auto distance_squared = get_distance_squared(target_location, position);
 
     if (distance_squared <= combined_radius_squared) {
+        float health = targeted_tank.get_health();
+        health -= damage;
+        std:: cout << "Tank Health: " << health << std:: endl;
+        targeted_tank.set_health(health);
         status = IMPACTED;
         collision_type = TARGET;
     }
@@ -167,12 +172,20 @@ void Missile::set_target(vec2 &passed_target) {
     target_location = passed_target;
 }
 
+void Missile::set_target_radius(float radius) {
+    target_radius = radius;
+}
+
 vec2 Missile::get_target() {
     return target_location;
 }
 
 float Missile::get_time_to_target() {
     return time_to_target;
+}
+
+float Missile::get_missile_radius() {
+    return missile_radius;
 }
 
 Status Missile::get_status() {

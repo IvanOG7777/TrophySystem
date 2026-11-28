@@ -31,7 +31,7 @@ int main() {
     missile.set_position(200, 200);
     auto target_position = tank.get_position();
     missile.set_target(target_position);
-    missile.target_radius = tank.get_tank_radius();
+    missile.set_target_radius(tank.get_tank_radius());
 
     state.missile = &missile;
     state.tank = &tank;
@@ -119,30 +119,40 @@ int main() {
 
         glfwPollEvents();
 
-        auto tank_position = tank.get_position();
-        auto missile_position = missile.get_position();
-        missile.set_target(tank_position);
-
+        vec2 direction = {0,0};
         // Keyboard polling
         if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
-            tank_position.y += 1.0f * .25;
+            direction.y += 1.0f;
         }
         if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) {
-            tank_position.x -= 1.0f * .25;
+            direction.x -= 1.0f;
         }
         if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {
-            tank_position.y -= 1.0f * .25;
+            direction.y -= 1.0f;
         }
         if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) {
-            tank_position.x += 1.0f * .25;
+            direction.x += 1.0f;
         }
-        tank.set_position(tank_position);
+
+        float mag = std::sqrtf(direction.x * direction.x + direction.y * direction.y);
+        if (mag > 0.0f) {
+            direction = direction / mag;
+        }
 
         // fixed time step
         while (accumulator >= duration) {
-            missile.update_projectile(duration);
+            auto tank_position = tank.get_position();
+            tank_position.x += direction.x * 30.0f * duration;
+            tank_position.y += direction.y * 30.0f * duration;
+            tank.set_position(tank_position);
+
+            missile.update_projectile(duration, tank);
             accumulator -= duration;
         }
+
+        auto tank_position = tank.get_position();
+        auto missile_position = missile.get_position();
+        missile.set_target(tank_position);
 
         glClear(GL_COLOR_BUFFER_BIT);
         glUseProgram(program);
@@ -159,7 +169,7 @@ int main() {
 
         //draw positions for missile got
         glUniform2f(uPos_location, missile_position.x, missile_position.y);
-        glUniform1f(uRadius_location, missile.missile_radius);
+        glUniform1f(uRadius_location, missile.get_missile_radius());
         glUniform3f(uColor_location, 1.0f, 0.0f, 0.0f);
 
         // draw missile dot
