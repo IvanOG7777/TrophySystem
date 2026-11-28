@@ -17,6 +17,8 @@ class Tank {
 private:
     float health;
     float tank_radius;
+    float length;
+    float width;
     float heading_angle;
     float current_speed;
     float max_speed_forward;
@@ -34,6 +36,8 @@ private:
 public:
 
     Tank();
+
+    void integrate(float duration);
 
     void set_position(float passed_x, float passed_y);
     void set_position(const vec2 &passed_position);

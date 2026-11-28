@@ -111,7 +111,7 @@ int main() {
     float accumulator = 0.0f;
     while (!glfwWindowShouldClose(window)) {
 
-        auto current_time = std::chrono::high_resolution_clock::now();
+        auto current_time = std::chrono::steady_clock::now();
         std::chrono::duration<float> frame_time = current_time - start_time;
         start_time = current_time;
 
