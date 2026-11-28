@@ -3,6 +3,8 @@
 //
 
 #include "../Header/gl_utils.h"
+#include <iostream>
+#include <cmath>
 
 
 GLFWwindow *create_window(const int w, const int h, const char *title) {
@@ -102,7 +104,7 @@ std:: vector<float> make_unit_circle(int segments) {
         float angle = static_cast<float>((2.0f * 3.14159 * static_cast<float>(i))) / static_cast<float>(segments);
 
         float x = std::cosf(angle);
-        float y = std:: sin(angle);
+        float y = std:: sinf(angle);
 
         unit_circle.push_back(x);
         unit_circle.push_back(y);

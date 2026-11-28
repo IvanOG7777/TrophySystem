@@ -4,7 +4,7 @@
 
 #include <cassert>
 #include <iostream>
-#include <algorithm>
+#include <cmath>
 #include "../Header/world_variables.h"
 #include "../Header/missile.h"
 #include "../Header/vec2.h"
@@ -12,7 +12,7 @@
 Missile::Missile() {
     damage = 15.0f;
     time_to_target = 20.0f;
-    mass = 0.0f;
+    mass = 5.0f;
     missile_radius = 1.5f;
     target_radius = 0.0f;
     status = FLYING;
@@ -91,7 +91,7 @@ float Missile::get_magnitude(const vec2 &vector) {
     float x = vector.x * vector.x;
     float y = vector.y * vector.y;
 
-    return sqrtf(x + y);
+    return std::sqrtf(x + y);
 }
 
 vec2 Missile::get_normal(const vec2 &target, const vec2 &current_pos) {

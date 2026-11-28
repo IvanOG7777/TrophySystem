@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <chrono>
+#include <cmath>
 #include "../Header/tank.h"
 #include "../Header/missile.h"
 #include "../Header/gl_utils.h"
@@ -119,6 +120,7 @@ int main() {
 
         glfwPollEvents();
 
+        // change direction to acceleration for tank integration
         vec2 direction = {0,0};
         // Keyboard polling
         if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
@@ -141,11 +143,13 @@ int main() {
 
         // fixed time step
         while (accumulator >= duration) {
-            auto tank_position = tank.get_position();
-            tank_position.x += direction.x * 30.0f * duration;
-            tank_position.y += direction.y * 30.0f * duration;
-            tank.set_position(tank_position);
-
+            // use ctrl for braking else just do normal acceleration
+            if (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS) {
+                tank.set_braking_acceleration();
+            } else {
+                tank.set_acceleration(direction);
+            }
+            tank.integrate(duration);
             missile.update_projectile(duration, tank);
             accumulator -= duration;
         }

@@ -43,6 +43,9 @@ public:
     void set_position(const vec2 &passed_position);
     vec2 get_position();
 
+    void set_acceleration(vec2 &acc);
+    void set_braking_acceleration();
+
     void set_health(float health_value);
     float get_health();
 

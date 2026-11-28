@@ -4,6 +4,7 @@
 
 #ifndef TROPHYSYSTEM_VEC2_H
 #define TROPHYSYSTEM_VEC2_H
+#include <cmath>
 
 struct vec2 {
     float x;
@@ -69,6 +70,13 @@ inline float get_distance_squared (vec2 &a, vec2 &b) {
     float y_squared = y * y;
 
     return x_squared + y_squared;
+}
+
+inline float get_magnitude(vec2 &a) {
+    float x = a.x *a.x;
+    float y = a.y * a.y;
+
+    return std:: sqrtf(x + y);
 }
 
 #endif //TROPHYSYSTEM_VEC2_H

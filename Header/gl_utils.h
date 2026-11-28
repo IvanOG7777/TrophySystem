@@ -6,7 +6,6 @@
 #define TROPHYSYSTEM_GL_UTILS_H
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-#include <iostream>
 #include <vector>
 
 #include "../Header/missile.h"
